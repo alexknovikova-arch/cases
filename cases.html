@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Requests — Cases</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E0F14;
+    --surface: #16181F;
+    --surface2: #1E2029;
+    --border: #2A2D3A;
+    --accent: #6C63FF;
+    --accent2: #FF6B6B;
+    --accent3: #43D9A2;
+    --accent4: #FFB347;
+    --purple: #C084FC;
+    --text: #E8E9F0;
+    --text-muted: #7B7D8E;
+    --text-dim: #4A4C5C;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --r: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .page-tag {
+    display: inline-block;
+    font-family: var(--font-head);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(108,99,255,0.12);
+    border: 1px solid rgba(108,99,255,0.3);
+    padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: var(--font-head);
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800; line-height: 1.1;
+    color: var(--text); margin-bottom: 10px;
+  }
+
+  .page-sub {
+    font-size: 17px; color: var(--text-muted);
+    font-weight: 300; margin-bottom: 36px;
+  }
+
+  /* TASK BOXES */
+  .task-box {
+    background: rgba(108,99,255,0.07);
+    border: 1px solid rgba(108,99,255,0.22);
+    border-radius: var(--r); padding: 20px 24px;
+    margin-bottom: 14px;
+  }
+  .task-box h4 {
+    font-family: var(--font-head); font-size: 16px; font-weight: 700;
+    color: var(--accent); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .task-box p { font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+  .task-box strong { color: var(--text); }
+
+  /* CASES */
+  .cases { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+
+  .case-card {
+    background: var(--surface);
+    border-radius: var(--r);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .case-header {
+    padding: 22px 28px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 18px;
+  }
+
+  .case-num {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-weight: 800; font-size: 17px;
+    flex-shrink: 0;
+  }
+  .case-num.c1 { background: rgba(108,99,255,0.18); color: var(--accent); }
+  .case-num.c2 { background: rgba(255,107,107,0.18); color: var(--accent2); }
+  .case-num.c3 { background: rgba(67,217,162,0.18); color: var(--accent3); }
+
+  .case-title { font-family: var(--font-head); font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .case-sub { font-size: 14px; color: var(--text-muted); }
+
+  .case-body { padding: 22px 28px; }
+
+  .case-field { margin-bottom: 18px; }
+  .case-field:last-child { margin-bottom: 0; }
+
+  .case-field-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 6px;
+  }
+
+  .case-field-val {
+    font-size: 16px; color: var(--text); line-height: 1.65;
+  }
+
+  .case-field-val.request {
+    font-style: italic;
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    font-size: 16px;
+    color: #D0D2E0;
+  }
+  .case-num.c2 ~ .case-body .case-field-val.request,
+  .c2-request { border-left-color: var(--accent2); }
+  .c3-request { border-left-color: var(--accent3); }
+
+  .meta-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-top: 4px;
+  }
+  @media (max-width: 580px) { .meta-row { grid-template-columns: 1fr; } }
+
+  .meta-cell {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .meta-cell .case-field-label { margin-bottom: 4px; }
+  .meta-cell .case-field-val { font-size: 15px; }
+
+  /* THINK ABOUT strip */
+  .think-strip {
+    margin-top: 20px;
+    background: rgba(108,99,255,0.06);
+    border: 1px solid rgba(108,99,255,0.18);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .think-strip.c2 { background: rgba(255,107,107,0.06); border-color: rgba(255,107,107,0.18); }
+  .think-strip.c3 { background: rgba(67,217,162,0.06); border-color: rgba(67,217,162,0.18); }
+
+  .think-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; margin-bottom: 8px;
+    color: var(--accent);
+  }
+  .think-strip.c2 .think-label { color: var(--accent2); }
+  .think-strip.c3 .think-label { color: var(--accent3); }
+
+  .think-strip ul { list-style: none; }
+  .think-strip li {
+    font-size: 15px; color: var(--text-muted);
+    padding: 4px 0;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .think-strip li::before { content: '?'; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .think-strip.c1 li::before { color: var(--accent); }
+  .think-strip.c2 li::before { color: var(--accent2); }
+  .think-strip.c3 li::before { color: var(--accent3); }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 13px; color: var(--text-dim);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="page-tag">Exercises 1 &amp; 2 · Groups</div>
+  <h1>Three Training Requests</h1>
+  <p class="page-sub">Each group gets one case. Your job: get to the root cause without talking to the stakeholder first.</p>
+
+  <div class="task-box">
+    <h4>📋 Exercise 1 — First Action Plan <span style="font-size:14px; color:var(--text-muted); font-weight:400">(10 min)</span></h4>
+    <p>Read your case. What do you do first? Write down your immediate action plan — 5–7 steps. No right answers yet. We're looking at instincts.</p>
+  </div>
+
+  <div class="task-box" style="background:rgba(67,217,162,0.06); border-color:rgba(67,217,162,0.2);">
+    <h4 style="color:var(--accent3)">💬 Exercise 2 — Coaching Questions <span style="font-size:14px; color:var(--text-muted); font-weight:400">(13 min)</span></h4>
+    <p>Write 5 questions you'd ask the stakeholder in your first meeting. Questions that <strong>test your hypothesis</strong> — not collect basic info.</p>
+  </div>
+
+  <div class="cases">
+
+    <!-- CASE 1 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-num c1">G1</div>
+        <div>
+          <div class="case-title">Sales — Giving Discounts</div>
+          <div class="case-sub">Commercial Director · B2B company</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-field">
+          <div class="case-field-label">The Request</div>
+          <div class="case-field-val request">"Our sales managers keep giving discounts — even when the client doesn't ask. We want a negotiation training to help them hold their price and stop caving in. Ideally with practice, role plays."</div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-cell">
+            <div class="case-field-label">Audience</div>
+            <div class="case-field-val">12 account managers · 1–4 years exp · inbound leads</div>
+          </div>
+          <div class="meta-cell">
+            <div class="case-field-label">Deadline</div>
+            <div class="case-field-val">In one month</div>
+          </div>
+        </div>
+        <div class="think-strip c1">
+          <div class="think-label">Think about</div>
+          <ul>
+            <li>What exactly is happening in those discount moments?</li>
+            <li>Is there anyone on the team who never caves — and why?</li>
+            <li>What does the stakeholder think is the root cause?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 2 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-num c2">G2</div>
+        <div>
+          <div class="case-title">Leadership — Avoiding Hard Conversations</div>
+          <div class="case-sub">HR Director</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-field">
+          <div class="case-field-label">The Request</div>
+          <div class="case-field-val request" style="border-left-color:var(--accent2)">"Our line managers keep coming to us asking for help — 'fire this person for me' or 'you talk to them.' They avoid tough conversations: performance, terminations, conflicts. We want a training so they handle it themselves."</div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-cell">
+            <div class="case-field-label">Audience</div>
+            <div class="case-field-val">20 line managers · mixed exp · most promoted from IC roles</div>
+          </div>
+          <div class="meta-cell">
+            <div class="case-field-label">Deadline</div>
+            <div class="case-field-val">As soon as possible</div>
+          </div>
+        </div>
+        <div class="think-strip c2">
+          <div class="think-label">Think about</div>
+          <ul>
+            <li>Why are managers going to HR — what exactly are they afraid of?</li>
+            <li>Do they know how to have these conversations, or do they just avoid them?</li>
+            <li>What does the broader leadership culture look like?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 3 -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-num c3">G3</div>
+        <div>
+          <div class="case-title">AI for Everyone</div>
+          <div class="case-sub">CEO / COO</div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-field">
+          <div class="case-field-label">The Request</div>
+          <div class="case-field-val request" style="border-left-color:var(--accent3)">"I want us to have an AI course — basic, for everyone. Any employee should be able to sign up and understand what artificial intelligence is and how to use it at work. Make something universal."</div>
+        </div>
+        <div class="meta-row">
+          <div class="meta-cell">
+            <div class="case-field-label">Audience</div>
+            <div class="case-field-val">"Everyone" — operations to marketing · different levels &amp; roles</div>
+          </div>
+          <div class="meta-cell">
+            <div class="case-field-label">Deadline</div>
+            <div class="case-field-val">Next quarter</div>
+          </div>
+        </div>
+        <div class="think-strip c3">
+          <div class="think-label">Think about</div>
+          <ul>
+            <li>What problem is this course supposed to solve?</li>
+            <li>Who specifically is losing time because of low AI literacy?</li>
+            <li>What triggered this request right now?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">Learning Hub · T&amp;D</div>
+</div>
+</body>
+</html>
